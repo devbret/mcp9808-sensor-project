@@ -10,24 +10,58 @@ The Python script communicates with the MCP9808 using the I2C interface and logs
 
 After sufficient data has been collected, the CSV file can be transferred from the Raspberry Pi to another computer for analysis and visualization. The project includes frontend files which load the temperature dataset and generate several charts to help explore patterns in the data. Because the script records a reading every second, the dataset can grow quickly which may require additional processing time and memory when generating the visualizations.
 
-## Instructions
+## Set Up Instructions
 
-1. Upload the Python file to a RPi Zero 2 WH via SSH and run it using the following command: `python3 app.py`
+Below are the required software programs and instructions for using this application on a Raspberry Pi computer.
 
-2. Before exiting your terminal session from step one, use Screen to keep the Python file operating
+### Programs Needed
 
-3. Allow your Raspberry Pi computer and Adafruit sensor contraption to capture data for as long as desired
+- [Git](https://git-scm.com/downloads)
 
-4. Once you have collected enough temperature data, export your `temperature_log.csv` file from the Raspberry Pi unit onto your main computer
+- [Python](https://www.python.org/downloads/)
 
-5. Finally, visualize your data using the HTML, CSS and JavaScript files provided
+### Steps
 
-## Please Note
+1. Install the above programs
+
+2. Open a terminal
+
+3. Clone this repository: `git clone git@github.com:devbret/mcp9808-sensor-project.git`
+
+4. Navigate to the repo's directory: `cd mcp9808-sensor-project`
+
+5. Create a virtual environment: `python3 -m venv venv`
+
+6. Activate your virtual environment: `source venv/bin/activate`
+
+7. Install the needed dependencies: `pip install -r requirements.txt`
+
+8. Run the primary script: `python3 app.py`
+
+9. Start a `screen` session: `screen -S temp-logger`
+
+10. Detatch: `Ctrl+A, then D`
+
+11. To later reattach: `screen -r temp-logger`
+
+## Other Considerations
+
+This project repo is intended to demonstrate an ability to do the following:
+
+- Collect temperature readings from an `MCP9808` sensor connected to a Raspberry Pi over I2C
+
+- Log timestamped temperature data every second into a CSV file for later analysis
+
+- Create a lightweight environmental monitoring system
+
+If you have any questions or would like to collaborate, please reach out either on GitHub or via [my website](https://bretbernhoft.com/).
+
+### Please Note
 
 There are three types of graphs available for exploring your temperature measurements. The first visualization displays average hourly temperatures as a line graph. The second (type of) chart displays an average twenty four hour period based on all of your readings. Whereas the third variety of charts displays each day's readings from when measurements began until their ending.
 
 In my experience, the Python file will generate between two and three megabytes of data every twenty four hours. Although your results may vary.
 
-## Please Also Note
+### Please Also Note
 
 When attempting to load visualizations of your data, the process may take several minutes to complete. As well, you will likely consume more RAM than expected by doing so. Please take these points into consideration when launching your HTML, CSS and JavaScript files.
