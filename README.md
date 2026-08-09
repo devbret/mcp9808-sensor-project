@@ -46,6 +46,10 @@ Below are the required software programs and instructions for using this applica
 
 ## Other Considerations
 
+Below you will find a summary of the technical abilities this repo is meant to demonstrate, the licensing terms under which the code is released along with how to get in touch and a description of the three chart types included for exploring your temperature readings, as well as how much data the logger tends to produce.
+
+### Abilities Demonstrated
+
 This project repo is intended to demonstrate an ability to do the following:
 
 - Collect temperature readings from an `MCP9808` sensor connected to a Raspberry Pi over I2C
@@ -54,14 +58,14 @@ This project repo is intended to demonstrate an ability to do the following:
 
 - Create a lightweight environmental monitoring system
 
-If you have any questions or would like to collaborate, please reach out either on GitHub or via [my website](https://bretbernhoft.com/).
+### Types Of Charts
 
-### Please Note
-
-There are three types of graphs available for exploring your temperature measurements. The first visualization displays average hourly temperatures as a line graph. The second (type of) chart displays an average twenty four hour period based on all of your readings. Whereas the third variety of charts displays each day's readings from when measurements began until their ending.
+There are three types of graphs available for exploring your temperature measurements. The first visualization displays average hourly temperatures as a line graph. The second (type of) chart displays an average twenty four hour period based on all of your readings. And the third variety of charts displays each day's readings from when measurements began until their ending.
 
 In my experience, the Python file will generate between two and three megabytes of data every twenty four hours. Although your results may vary.
 
-### Please Also Note
+### License Information
 
-When attempting to load visualizations of your data, the process may take several minutes to complete. As well, you will likely consume more RAM than expected by doing so. Please take these points into consideration when launching your HTML, CSS and JavaScript files.
+This repository is distributed under the MIT License, which is available [here](LICENSE). The MIT License is a permissive open source license, meaning you are free to use, modify, publish and sell copies of this software, including for commercial purposes. The only condition is the original copyright notice and permission notice be included in all copies or substantial portions of the software. Please also note the software is provided "as is", without warranty of any kind, and the author accepts no liability for any claim or damages arising from its use.
+
+If you have any questions or would like to collaborate, please reach out either on GitHub or via [my website](https://bretbernhoft.com/).
