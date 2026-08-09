@@ -4,13 +4,13 @@
 
 Code for combining a Raspberry Pi Zero 2 WH computer with an Adafruit MCP9808 temperature sensor to measure ambient air temperatures. The files in this repo are related to [the following Hackaday.io project](https://hackaday.io/project/202152-enviropi-temp-monitor).
 
-## Overview
+## Application Overview
 
 The Python script communicates with the MCP9808 using the I2C interface and logs temperature readings once per second. Each reading is timestamped and appended to a CSV file, creating a dataset of environmental temperature measurements. The program runs indefinitely until manually stopped, allowing the device to act as a lightweight temperature monitoring system.
 
 After sufficient data has been collected, the CSV file can be transferred from the Raspberry Pi to another computer for analysis and visualization. The project includes frontend files which load the temperature dataset and generate several charts to help explore patterns in the data. Because the script records a reading every second, the dataset can grow quickly which may require additional processing time and memory when generating the visualizations.
 
-## Set Up Instructions
+## Basic Setup Instructions
 
 Below are the required software programs and instructions for using this application on a Raspberry Pi computer.
 
@@ -20,7 +20,7 @@ Below are the required software programs and instructions for using this applica
 
 - [Python](https://www.python.org/downloads/)
 
-### Steps
+### Setup Steps
 
 1. Install the above programs
 
@@ -52,11 +52,13 @@ Below you will find a summary of the technical abilities this repo is meant to d
 
 This project repo is intended to demonstrate an ability to do the following:
 
-- Collect temperature readings from an `MCP9808` sensor connected to a Raspberry Pi over I2C
+- Read ambient air temperature with an Adafruit MCP9808 sensor wired to a Raspberry Pi Zero 2 WH over the I2C bus
 
-- Log timestamped temperature data every second into a CSV file for later analysis
+- Record one timestamped Celsius reading every second and append it to a `temperature_log.csv` file
 
-- Create a lightweight environmental monitoring system
+- Run continuously in the background until stopped with `Ctrl + C`, printing each reading to the terminal
+
+- Ship a browser frontend to load the collected CSV with D3.js and render three views of the data
 
 ### Types Of Charts
 
